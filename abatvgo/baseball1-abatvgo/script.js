@@ -117,9 +117,32 @@ function validateField(inputEl, errorEl, regex, errorMsg) {
   }
 }
 
-function handleFormSubmit(e) {
+async function sendToGoogleForms(plan, values) {
+  const config = PLAN_FORM_CONFIG[plan] || PLAN_FORM_CONFIG.abatvgo;
+  const params = new URLSearchParams();
+  params.append(config.entries.nombre, values.nombre);
+  params.append(config.entries.cedula, values.cedula);
+  params.append(config.entries.telefono, values.telefono);
+  params.append(config.entries.email, values.email);
+
+  try {
+    await fetch(config.action, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: params.toString()
+    });
+  } catch (err) {
+    console.warn('Error al enviar a Google Forms:', err);
+  }
+}
+
+async function handleFormSubmit(e) {
+  e.preventDefault();
+
   if (isSubmitting) {
-    e.preventDefault();
     return;
   }
 
@@ -195,12 +218,8 @@ function handleFormSubmit(e) {
   if (btnText) btnText.innerText = 'Enviando datos...';
   if (btnSpinner) btnSpinner.classList.remove('hidden');
 
-  // Temporizador de respaldo por si el evento load del iframe es restringido por la política del navegador
-  setTimeout(() => {
-    if (enviado) {
-      finalizarEnvio();
-    }
-  }, 2200);
+  await sendToGoogleForms(selectedPlan, { nombre, cedula, telefono, email });
+  finalizarEnvio();
 }
 
 function finalizarEnvio() {
@@ -221,15 +240,6 @@ function finalizarEnvio() {
 
 // Inicialización de eventos al cargar el DOM
 document.addEventListener('DOMContentLoaded', () => {
-  const iframe = document.getElementById('hidden_iframe');
-  if (iframe) {
-    iframe.addEventListener('load', () => {
-      if (enviado) {
-        finalizarEnvio();
-      }
-    });
-  }
-
   // Validación y limpieza de errores en tiempo real al escribir
   ['nombre', 'cedula', 'telefono', 'email'].forEach(fieldId => {
     const input = document.getElementById(fieldId);
