@@ -5,6 +5,41 @@ let enviado = false;
 
 const allSteps = ['step-1', 'step-2-1', 'step-2-2', 'step-3', 'step-4'];
 
+const PLAN_FORM_CONFIG = {
+  abatvgo: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSe5zrLMKMVqCeh8FZy4DyvJT_VPxY2n8MXs9vWvdFP7xUnAuQ/formResponse',
+    entries: {
+      nombre: 'entry.1896440067',
+      cedula: 'entry.1283632275',
+      telefono: 'entry.619721954',
+      email: 'entry.555911472'
+    }
+  },
+  onebaseball: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLScwbCtcG7Q2rmvRAaEMkimxKildQi3n_CQEYhyWDRbVoMAx_A/formResponse',
+    entries: {
+      nombre: 'entry.909119026',
+      cedula: 'entry.1103888847',
+      telefono: 'entry.1622098092',
+      email: 'entry.1514035788'
+    }
+  }
+};
+
+function applyFormConfig(plan) {
+  const config = PLAN_FORM_CONFIG[plan] || PLAN_FORM_CONFIG.abatvgo;
+  const form = document.getElementById('registro-form');
+  if (form) {
+    form.action = config.action;
+  }
+  Object.entries(config.entries).forEach(([fieldId, entryName]) => {
+    const input = document.getElementById(fieldId);
+    if (input) {
+      input.name = entryName;
+    }
+  });
+}
+
 function goToStep(stepId) {
   const targetId = typeof stepId === 'string' && stepId.startsWith('step-') ? stepId : `step-${stepId}`;
   currentStep = targetId;
@@ -41,6 +76,7 @@ function goBack() {
 
 function selectPlan(plan) {
   selectedPlan = plan;
+  applyFormConfig(plan);
 
   const formTitle = document.getElementById('form-step-title');
   const formSubtitle = document.getElementById('form-step-subtitle');
@@ -112,6 +148,8 @@ function handleFormSubmit(e) {
     e.preventDefault();
     return;
   }
+
+  applyFormConfig(selectedPlan);
 
   // Prevenir envíos múltiples
   isSubmitting = true;
