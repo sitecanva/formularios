@@ -273,6 +273,21 @@
       margin: 0 auto 1.25rem auto;
     }
 
+    .modal-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 1rem auto;
+      height: 76px;
+      overflow: hidden;
+    }
+
+    .modal-logo img {
+      width: 155px;
+      height: auto;
+      display: block;
+    }
+
     .modal-content h3 {
       margin: 0 0 0.75rem 0;
       color: #0f172a;
@@ -318,8 +333,8 @@
 
     <!-- Título y subtítulo -->
     <div class="card-header">
-      <h2>Actualización de Datos Cantv</h2>
-      <p class="subtitulo">Completa los siguientes campos para registrar tu información de contacto.</p>
+      <h2>Datos de contacto</h2>
+      <p class="subtitulo">Completa los campos para registrar tu información de contacto.</p>
     </div>
 
     <!-- Campos del formulario -->
@@ -438,7 +453,7 @@
           <span class="error-text" id="error-declaracion"></span>
         </div>
 
-        <button type="submit" id="btnEnviar">Enviar datos</button>
+        <button type="submit" id="btnEnviar">Guardar y actualizar</button>
       </form>
 
       <!-- iframe oculto para procesar el envío sin recargar la página -->
@@ -452,16 +467,12 @@
   <div id="modalBienvenida" class="modal-overlay active">
     <div class="modal-content">
       <button type="button" class="btn-cerrar-x" id="btnCerrarBienvenidaX" aria-label="Cerrar">&times;</button>
-      <div class="modal-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0032A1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
-        </svg>
+      <div class="modal-logo">
+        <img src="img/favicon.png" alt="Logo Cantv">
       </div>
-      <h3>Actualización de Datos de Contacto Cantv</h3>
-      <p>Mantén tu información al día para notificarte oportunamente sobre tus facturas, pagos, mantenimientos programados y soporte técnico.</p>
-      <button type="button" id="btnEntendidoBienvenida">Entendido</button>
+      <h3>Actualiza tus datos y mantente conectado</h3>
+      <p>Recibe alertas oportunas de tus facturas, pagos, mantenimientos y soporte técnico.</p>
+      <button type="button" id="btnEntendidoBienvenida">Continuar</button>
     </div>
   </div>
 
@@ -694,7 +705,7 @@
     iframe.addEventListener('load', () => {
       if (enviado) {
         btnEnviar.disabled = false;
-        btnEnviar.textContent = 'Enviar datos';
+        btnEnviar.textContent = 'Guardar y actualizar';
         form.reset();
         inputs.forEach(input => {
           const errorSpan = document.getElementById(`error-${input.id}`);
